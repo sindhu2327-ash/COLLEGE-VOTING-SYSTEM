@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply font-body bg-surface-light text-ink-900 dark:bg-surface-dark dark:text-slate-100 transition-colors duration-300;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+  /* Visible keyboard focus ring everywhere, for accessibility */
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    @apply outline-none ring-2 ring-brand-500 ring-offset-2 ring-offset-transparent;
+  }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-brand-500/40 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-brand-500/70; }
+}
+
+@layer components {
+  /* Core glassmorphism card used across dashboards & modals */
+  .glass {
+    @apply bg-white/70 dark:bg-white/5 backdrop-blur-xl border border-white/40 dark:border-white/10 shadow-glass;
+  }
+  .glass-panel {
+    @apply glass rounded-2xl;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-gradient px-5 py-2.5 font-semibold text-white shadow-glow transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl glass px-5 py-2.5 font-semibold text-ink-900 dark:text-white transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-accent-rose/90 px-5 py-2.5 font-semibold text-white transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .input-field {
+    @apply w-full rounded-xl border border-slate-300/70 dark:border-white/10 bg-white/80 dark:bg-white/5 px-4 py-2.5 text-sm text-ink-900 dark:text-white placeholder:text-slate-400 focus:border-brand-500 transition-colors;
+  }
+  .label-field {
+    @apply mb-1.5 block text-sm font-medium text-slate-600 dark:text-slate-300;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold;
+  }
+  .badge-active { @apply badge bg-accent-emerald/15 text-accent-emerald; }
+  .badge-upcoming { @apply badge bg-accent-cyan/15 text-accent-cyan; }
+  .badge-ended { @apply badge bg-slate-400/15 text-slate-500 dark:text-slate-400; }
+}
